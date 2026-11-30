@@ -1,6 +1,0 @@
-{
-  "name": "Anstoßzeiten",
-  "description": "Schlanke App für Fußball-Anstoßzeiten ausgewählter Ligen über OpenLigaDB – ohne News, Werbung oder Ballast.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
