@@ -1,154 +1,504 @@
-html {
-    scroll-behavior: smooth;
+:root {
+    color-scheme: dark;
+    --banner-accent: #1b998b;
+    --banner-accent-light: #2dd4bf;
+    --banner-accent-dark: #157a6e;
+    --banner-accent-soft: rgba(27, 153, 139, 0.22);
+    --banner-accent-blue: #60a5fa;
+    --bs-primary: #1b998b;
+    --bs-primary-rgb: 27, 153, 139;
+    --bs-body-bg: #14171a;
+    --bs-body-color: #e2e8f0;
+    --bs-secondary-color: #94a3b8;
+    --bs-tertiary-bg: #1d2227;
+    --bs-border-color: rgba(255, 255, 255, 0.1);
+    --bs-link-color: #2dd4bf;
+    --bs-link-hover-color: #5eead4;
+    --bs-body-font-family: "Barlow Condensed", "Trebuchet MS", Helvetica, sans-serif;
 }
+
+html {
+    background-color: #14171a;
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+}
+
 body {
-    background-color: transparent;
-    font-family: "Trebuchet MS", Helvetica, sans-serif;
+    background-color: #14171a;
+    color: #e2e8f0;
+    font-family: "Barlow Condensed", "Trebuchet MS", Helvetica, sans-serif;
+    font-size: 1.125rem;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
 }
 
 body::-webkit-scrollbar {
-    width: 12px; /* width of the entire scrollbar */
-    height: 18px; /* height of the entire scrollbar */
+    width: 12px;
+    height: 18px;
 }
 
 body::-webkit-scrollbar-track {
-    border-left: 1px solid #333333;
+    background-color: #14171a;
+    border-left: 1px solid #262c33;
 }
 
 body::-webkit-scrollbar-thumb {
     height: 6px;
-    border: 4px solid #333333;
-    background-clip: padding-box;
-    background-color: #333333;    /* color of the scroll thumb */
+    border: 3px solid #14171a;
+    border-radius: 6px;
+    background-color: #363e47;
 }
 
 body::-webkit-scrollbar-button {
     width: 0;
     height: 0;
-    dsiplay: none;
+    display: none;
 }
 
 body::-webkit-scrollbar-corner {
-    background: transparent;        /* color of the tracking area */
+    background: transparent;
 }
 
-#background {
-    background-image: url("media/code.jpg");
-    background-size: cover;
-    filter: grayscale(80%);
-    height: 100vh;
-}
 .nav {
     width: 100%;
     color: #CCCCCC;
-    background-color: #333333;
+    background-color: rgba(40, 44, 48, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    padding: 0.25rem 0.4rem;
+    gap: 0.1rem;
+    z-index: 1030;
 }
 
 .nav-link {
     color: #CCCCCC;
+    font-size: 0.92rem;
+    padding: 0.3rem 0.45rem;
+    transition: color 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
 }
 
-.nav-link:hover {
-    color: gray;
+.nav-link:hover,
+.nav-link:focus {
+    color: #1b998b;
 }
 
-section {
-    background-color: white;
-    padding-top: 40px;
-}
-
+/* Hero Banner */
 #landing {
-    background-color: transparent;
-    border: none;
-    text-align: center;
-    margin-top: -100vh;
-    height: 100vh;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    min-height: 100vh;
+    width: 100%;
+    padding: 5.5rem 1rem 2.5rem;
+    background-color: #1d2023;
+    background-image:
+        radial-gradient(circle at 50% 45%, rgba(27, 153, 139, 0.18), transparent 62%),
+        linear-gradient(155deg, #272b30 0%, #171a1d 100%);
 }
 
-#landing h1 {
-    color: white;
-    font-size: 12vw;
+.hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.9) 20%, transparent 80%);
+    pointer-events: none;
+}
+
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.hero-orb-1 {
+    width: min(420px, 65vw);
+    height: min(420px, 65vw);
+    top: 10%;
+    left: 12%;
+    background: radial-gradient(circle, rgba(27, 153, 139, 0.32) 0%, transparent 70%);
+    animation: orbFloat1 12s ease-in-out infinite alternate;
+}
+
+.hero-orb-2 {
+    width: min(360px, 55vw);
+    height: min(360px, 55vw);
+    bottom: 8%;
+    right: 10%;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.22) 0%, transparent 70%);
+    animation: orbFloat2 15s ease-in-out infinite alternate;
+}
+
+.hero-beam {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(27, 153, 139, 0.08) 48%,
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 62%
+    );
+    transform: translateX(-100%);
+    animation: beamSweep 9s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.hero-logo-wrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(49vh, 74vw);
+    height: min(49vh, 74vw);
+    margin: 0 auto 1.25rem;
+}
+
+.hero-ring {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    display: block;
-    opacity: 0;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px dashed rgba(27, 153, 139, 0.45);
+    box-shadow: 0 0 36px rgba(27, 153, 139, 0.14);
+    animation: ringSpin 28s linear infinite;
+    pointer-events: none;
+}
+
+.hero-ring::after {
+    content: "";
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 #landingLogo {
-    padding-top: 14vh;
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 68%;
+    height: auto;
+    animation: logoGlow 4.5s ease-in-out infinite;
 }
 
-.sectionHeader {
+@media (min-width: 576px) {
+    html {
+        scroll-padding-top: 68px;
+    }
 
+    .nav {
+        padding: 0.35rem 0.75rem;
+        gap: 0.35rem;
+    }
+
+    .nav-link {
+        font-size: 1.1rem;
+        padding: 0.45rem 0.75rem;
+    }
+
+    .hero-logo-wrap {
+        width: min(49vh, 64vw);
+        height: min(49vh, 64vw);
+    }
+}
+
+@media (min-width: 992px) {
+    html {
+        scroll-padding-top: 78px;
+    }
+
+    #landing {
+        padding-top: 6.5rem;
+    }
+
+    .nav {
+        padding: 0.45rem 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .nav-link {
+        font-size: 1.35rem;
+        padding: 0.6rem 1.25rem;
+    }
+
+    .hero-logo-wrap {
+        width: min(49vh, 52vw);
+        height: min(49vh, 52vw);
+    }
+}
+
+@media (min-width: 1400px) {
+    html {
+        scroll-padding-top: 90px;
+    }
+
+    #landing {
+        padding-top: 7.5rem;
+    }
+
+    .nav {
+        padding: 0.55rem 1.5rem;
+        gap: 1.1rem;
+    }
+
+    .nav-link {
+        font-size: 1.6rem;
+        padding: 0.7rem 1.6rem;
+    }
+
+    .hero-logo-wrap {
+        width: min(49vh, 46vw);
+        height: min(49vh, 46vw);
+    }
+}
+
+.hero-line {
+    width: 72px;
+    height: 2px;
+    margin: 0.25rem auto 1.75rem;
+    background: linear-gradient(90deg, transparent, #1b998b, transparent);
+    border-radius: 2px;
+}
+
+/* Content Surface below Banner */
+.content-surface {
+    position: relative;
+    z-index: 2;
+    background-color: #14171a;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    border-top: 3px solid #1b998b;
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.55);
+}
+
+.section-card {
+    background-color: #1b2025;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.42),
+        0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+@media (min-width: 768px) {
+    .section-card {
+        padding: 2.25rem 2rem;
+    }
+
+    .section-aside {
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        padding-right: 2rem;
+    }
+
+    .section-aside-right {
+        border-right: 0;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        padding-right: 0.75rem;
+        padding-left: 2rem;
+    }
+
+    .border-end-sm {
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+}
+
+.section-title {
+    font-size: clamp(2.25rem, 4.5vw, 3.6rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.65rem;
+    overflow-wrap: break-word;
+    color: #f1f5f9;
+}
+
+.section-accent-line {
+    width: 56px;
+    height: 3px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(90deg, var(--banner-accent), var(--banner-accent-blue));
+    border-radius: 3px;
 }
 
 .headerIcon {
     display: block;
-    margin: 0px auto;
-    width: 75%;
+    margin: 0 auto;
+    width: 58%;
+    max-width: 170px;
+    height: auto;
+    filter: brightness(0) invert(0.88) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
 }
 
-/* Custom Bootstrap styles */
-.carousel-control-next,
-.carousel-control-prev /*, .carousel-indicators */ {
-    filter: invert(100%);
+.about-tile {
+    display: block;
+    text-decoration: none;
+    padding: 0.95rem 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 3px solid var(--banner-accent);
+    border-radius: 0.5rem;
+    background-color: #171b20;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
-#projects .carousel-item img {
-    margin: 0px auto;
+.about-tile:hover {
+    transform: translateY(-2px);
+    background-color: #1f252c;
+    border-color: rgba(27, 153, 139, 0.5);
+    border-top-color: var(--banner-accent-light);
+    box-shadow: 0 12px 26px rgba(27, 153, 139, 0.16);
 }
 
-/* Begin Scroll down call to action */
+.about-tile-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--banner-accent-light);
+    margin-bottom: 0.25rem;
+}
+
+/* Bootstrap theme overrides matching banner accent colors in dark mode */
+.btn-primary {
+    --bs-btn-bg: var(--banner-accent);
+    --bs-btn-border-color: var(--banner-accent);
+    --bs-btn-hover-bg: var(--banner-accent-dark);
+    --bs-btn-hover-border-color: var(--banner-accent-dark);
+    --bs-btn-active-bg: #116258;
+    --bs-btn-active-border-color: #116258;
+    --bs-btn-focus-shadow-rgb: 27, 153, 139;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(27, 153, 139, 0.28);
+}
+
+.accordion {
+    --bs-accordion-bg: #171b20;
+    --bs-accordion-color: #e2e8f0;
+    --bs-accordion-border-color: rgba(255, 255, 255, 0.1);
+    --bs-accordion-btn-bg: #1f252c;
+    --bs-accordion-btn-color: #e2e8f0;
+}
+
+.accordion-button:not(.collapsed) {
+    color: #5eead4;
+    background-color: var(--banner-accent-soft);
+    box-shadow: inset 0 -1px 0 rgba(27, 153, 139, 0.35);
+}
+
+.accordion-button:focus,
+.form-control:focus {
+    border-color: rgba(45, 212, 191, 0.6);
+    box-shadow: 0 0 0 0.2rem rgba(27, 153, 139, 0.25);
+}
+
+.alert-primary {
+    --bs-alert-color: #99f6e4;
+    --bs-alert-bg: rgba(27, 153, 139, 0.16);
+    --bs-alert-border-color: rgba(27, 153, 139, 0.35);
+}
+
+/* Elevated cards & framed panels */
+.elevated-card,
+.embed-frame {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 0.75rem;
+    background-color: #21272e;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.elevated-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.embed-frame {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #1f1f1f;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.embed-frame iframe {
+    border-radius: 14px;
+    background-color: #1f1f1f;
+}
+
+.project-thumb {
+    max-height: 140px;
+    width: auto;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.p5-frame-wrap {
+    width: 100%;
+    max-width: 400px;
+    height: 400px;
+    margin: 0 auto 0.75rem;
+    overflow: hidden;
+    background-color: #171b20;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.p5-frame-wrap iframe {
+    width: 400px;
+    height: 400px;
+    border: 0;
+    display: block;
+    background-color: #171b20;
+    transform-origin: top left;
+}
+
+/* Scroll down call to action */
 a.arrows-down {
-    display: flex;
-    justify-content: center;
+    display: block;
     position: relative;
+    width: 28px;
+    height: 54px;
+    margin: 0 auto;
 }
+
 a.arrows-down span {
     position: absolute;
+    left: 50%;
     top: 0;
-    width: 10vw;
-    height: 10vw;
-    margin-left: -12px;
-    border-left: 2px solid #fff;
-    border-bottom: 2px solid #fff;
-    -webkit-transform: rotate(-45deg);
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-left: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
     transform: rotate(-45deg);
-    -webkit-animation: scrolldown 2s infinite;
     animation: scrolldown 2s infinite;
     opacity: 0;
     box-sizing: border-box;
 }
+
 a.arrows-down span:nth-of-type(1) {
-    -webkit-animation-delay: 0s;
     animation-delay: 0s;
 }
+
 a.arrows-down span:nth-of-type(2) {
-    top: 64px;
-    -webkit-animation-delay: .15s;
-    animation-delay: .15s;
+    top: 12px;
+    animation-delay: 0.15s;
 }
+
 a.arrows-down span:nth-of-type(3) {
-    top: 128px;
-    -webkit-animation-delay: .3s;
-    animation-delay: .3s;
+    top: 24px;
+    animation-delay: 0.3s;
 }
 
-#about .arrows-down span{
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
-}
-
-@-webkit-keyframes scrolldown {
-    0% {
-        opacity: 0;
-    }
-    50% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-    }
-}
 @keyframes scrolldown {
     0% {
         opacity: 0;
@@ -163,18 +513,28 @@ a.arrows-down span:nth-of-type(3) {
 
 .pop-in {
     opacity: 0;
-    animation: pop-in .6s ease-out forwards;
-    animation-delay: 1.5s;
+    animation: pop-in 0.55s ease-out forwards;
+    animation-delay: 0.1s;
+}
+
+.pop-in-static {
+    opacity: 0;
+    animation: fade-in-static 0.6s ease-out forwards;
+    animation-delay: 0.1s;
+}
+
+.hero-line.pop-in {
+    animation-delay: 0.25s;
 }
 
 a.pop-in {
-    animation-delay: 2s;
+    animation-delay: 0.4s;
 }
 
 @keyframes pop-in {
     0% {
         opacity: 0;
-        transform: translateY(-4rem) scale(.8);
+        transform: translateY(-1.5rem) scale(0.92);
     }
     100% {
         opacity: 1;
@@ -182,134 +542,77 @@ a.pop-in {
     }
 }
 
-/* Begin timeline */
-* {
-  box-sizing: border-box;
+@keyframes fade-in-static {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
 }
 
-/* The actual timeline (the vertical ruler) */
-.timeline {
-  position: relative;
-  max-width: 1200px;
-  margin: 0 auto;
+@keyframes orbFloat1 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(45px, 28px, 0) scale(1.12);
+    }
 }
 
-/* The actual timeline (the vertical ruler) */
-.timeline::after {
-  content: '';
-  position: absolute;
-  width: 6px;
-  background-color: white;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  margin-left: -3px;
+@keyframes orbFloat2 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(-40px, -24px, 0) scale(1.08);
+    }
 }
 
-/* Container around content */
-.about .col-8 .container {
-  padding: 10px 40px;
-  position: relative;
-  background-color: inherit;
-  width: 50%;
+@keyframes beamSweep {
+    0%, 20% {
+        transform: translateX(-110%);
+    }
+    55%, 100% {
+        transform: translateX(110%);
+    }
 }
 
-/* The circles on the timeline */
-.container::after {
-  content: '';
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  right: -17px;
-  background-color: white;
-  border: 4px solid #FF9F55;
-  top: 15px;
-  border-radius: 50%;
-  z-index: 1;
+@keyframes ringSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
-/* Place the container to the left */
-.left {
-  left: 0;
+@keyframes logoGlow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 12px rgba(27, 153, 139, 0.22))
+            drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45))
+            brightness(1);
+    }
+    50% {
+        filter:
+            drop-shadow(0 0 28px rgba(27, 153, 139, 0.58))
+            drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5))
+            brightness(1.07);
+    }
 }
 
-/* Place the container to the right */
-.right {
-  left: 50%;
+@media (prefers-reduced-motion: reduce) {
+    .hero-orb-1,
+    .hero-orb-2,
+    .hero-beam,
+    .hero-ring,
+    #landingLogo,
+    a.arrows-down span,
+    .pop-in,
+    .pop-in-static {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
 }
-
-/* Add arrows to the left container (pointing right) */
-.left::before {
-  content: " ";
-  height: 0;
-  position: absolute;
-  top: 22px;
-  width: 0;
-  z-index: 1;
-  right: 30px;
-  border: medium solid white;
-  border-width: 10px 0 10px 10px;
-  border-color: transparent transparent transparent white;
-}
-
-/* Add arrows to the right container (pointing left) */
-.right::before {
-  content: " ";
-  height: 0;
-  position: absolute;
-  top: 22px;
-  width: 0;
-  z-index: 1;
-  left: 30px;
-  border: medium solid white;
-  border-width: 10px 10px 10px 0;
-  border-color: transparent white transparent transparent;
-}
-
-/* Fix the circle for containers on the right side */
-.right::after {
-  left: -16px;
-}
-
-/* The actual content */
-.content {
-  padding: 20px 30px;
-  background-color: white;
-  position: relative;
-  border-radius: 6px;
-}
-
-/* Media queries - Responsive timeline on screens less than 600px wide */
-@media screen and (max-width: 600px) {
-/* Place the timelime to the left */
-  .timeline::after {
-    left: 31px;
-  }
-
-/* Full-width containers */
-  .container {
-    width: 100%;
-    padding-left: 70px;
-    padding-right: 25px;
-  }
-
-/* Make sure that all arrows are pointing leftwards */
-  .container::before {
-    left: 60px;
-    border: medium solid white;
-    border-width: 10px 10px 10px 0;
-    border-color: transparent white transparent transparent;
-  }
-
-/* Make sure all circles are at the same spot */
-  .left::after, .right::after {
-    left: 15px;
-  }
-
-/* Make all right containers behave like the left ones */
-  .right {
-    left: 0%;
-  }
-}
-/* End timeline */
-/* End */
